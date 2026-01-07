@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+ 
+<style>
+    
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+  }
+  
+  .game-container {
+    text-align: center; 
+  }
+  
+  .circle {
+    width: 100px;
+    height: 100px;
+    background-color: red;
+    border-radius: 50%;
+    position: relative;
+    cursor: pointer;
+    animation: moveCircle 2s infinite;
+  }
+  
+  @keyframes moveCircle {
+    0% { left: 0; }
+    50% { left: calc(100% - 100px); }
+    100% { left: 0; }
+  }
+  
+
+</style>
+</head>
+<body>
+  
+  
+  <div class="game-container">
+    <div class="circle" id="circle"></div>
+    <p>Score: <span id="score">0</span></p>
+  </div>
+  
+  
+  
+  <script>
+      
+let score = 0;
+
+document.getElementById('circle').addEventListener('click', () => {
+  score++;
+  document.getElementById('score').innerText = score;
+});
+
+
+  </script>
+  
+  
+
+</body>
+</html>
